@@ -1,0 +1,120 @@
+# ============================================
+# AI Video Automation - Git Ignore Configuration
+# ============================================
+
+# ============================================
+# Environment & Secrets
+# ============================================
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.key
+
+# ============================================
+# Dependencies
+# ============================================
+node_modules/
+.pnpm-store/
+package-lock.json
+yarn.lock
+
+# ============================================
+# Build Output
+# ============================================
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# ============================================
+# Generated Content
+# ============================================
+output/
+temp/
+cache/
+*.mp4
+*.mp3
+*.wav
+*.webm
+!frontend/public/**/*.mp4
+
+# ============================================
+# IDE & Editor
+# ============================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# ============================================
+# OS Generated
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ============================================
+# Logs
+# ============================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ============================================
+# Testing
+# ============================================
+coverage/
+.nyc_output/
+*.lcov
+
+# ============================================
+# Misc
+# ============================================
+*.bak
+*.tmp
+*.temp
+.eslintcache
+.cache/
+*.pid
+*.seed
+*.pid.lock
+
+# ============================================
+# Docker
+# ============================================
+docker-compose.override.yml
+.docker/
+
+# ============================================
+# Database (local)
+# ============================================
+*.sqlite
+*.sqlite3
+*.db
+
+# ============================================
+# Internal Development Notes
+# ============================================
+NOTES.md
+TODO.md
+.cursor/
+
