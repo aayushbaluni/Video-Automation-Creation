@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node.js](https://img.shields.io/badge/Node.js-20+-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=next.js&logoColor=white)](https://nextjs.org/)
 
 ---
 
@@ -20,7 +20,7 @@
 - **Auto Upload** - Direct YouTube Shorts publishing
 
 ### 🖥️ Modern Dashboard
-- Beautiful Next.js 14 frontend with dark mode
+- Beautiful Next.js 15 frontend with dark mode
 - Real-time video generation progress
 - API key management with rate limiting
 - Usage analytics and cost tracking
@@ -39,6 +39,37 @@
 | Pexels | FREE |
 | Pollinations AI | **FREE** |
 | **Total** | **~$0.03/video** |
+
+---
+
+## Architecture
+
+```text
+Next.js dashboard / MCP client
+             |
+        Express API
+             |
+       Generation job
+             |
+ Script / research -> narration -> visual assets -> FFmpeg render
+             |
+    Job status in PostgreSQL
+             |
+     Video output / optional YouTube publishing
+```
+
+The dashboard and MCP server expose the generation workflow through the API. The backend coordinates external content and narration services, renders the video with FFmpeg, and records job status in PostgreSQL. Publishing is optional and requires separately configured credentials.
+
+### Reproduce and verify locally
+
+After completing Quick Start:
+
+1. Open the dashboard at `http://localhost:3000` and confirm the health endpoint at `http://localhost:8000/api/v1/health` responds.
+2. Configure your own provider keys in the local environment file; never commit them. Submit a short test topic through the dashboard or documented generation endpoint.
+3. Follow the job status until rendering completes, then inspect the resulting video, narration, captions, and timings before publishing.
+4. Run `pnpm run typecheck` and `pnpm run build` in `backend/`; run `pnpm run build` in `frontend/`. Check provider connectivity with the existing backend `pnpm run test-apis` command.
+
+The full automated test suite is still in progress. These are reproducible verification steps, not a claim that the current commit has passed end-to-end tests. External service availability and estimated cost vary by provider.
 
 ---
 
@@ -131,7 +162,7 @@ Video-Automation-Creation/
 │   │   ├── services/       # External service integrations
 │   │   └── db/             # Database migrations
 │   └── env.template        # Environment template
-├── frontend/               # Next.js 14 React dashboard
+├── frontend/               # Next.js 15 React dashboard
 │   └── src/
 │       ├── app/            # App router pages
 │       ├── components/     # React components
@@ -243,7 +274,7 @@ Then ask Claude: *"Generate a 60-second video about AI trends in 2026"*
 | Layer | Technology |
 |-------|------------|
 | **Backend** | Node.js 20, TypeScript, Express.js |
-| **Frontend** | Next.js 14, React 18, Tailwind CSS |
+| **Frontend** | Next.js 15, React 18, Tailwind CSS |
 | **Database** | PostgreSQL 16 |
 | **Video** | FFmpeg |
 | **AI** | Perplexity, Google TTS, Pollinations.ai |
@@ -327,11 +358,11 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 | Component | Status |
 |-----------|--------|
-| Backend API | ✅ Production Ready |
-| Frontend Dashboard | ✅ Production Ready |
-| MCP Server | ✅ Complete |
-| Documentation | ✅ Complete |
-| Tests | 🚧 In Progress |
+| Backend API | Implemented; verify locally |
+| Frontend dashboard | Implemented; verify locally |
+| MCP server | Implemented; verify locally |
+| Documentation | Setup, architecture and API reference |
+| Automated tests | In progress |
 
 ---
 
